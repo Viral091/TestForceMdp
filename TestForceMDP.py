@@ -1,3 +1,5 @@
+from random import *
+
 
 def minuscule(password): #on vérifie si le mot de passe contient une minuscule
     for i in password:
@@ -60,6 +62,22 @@ def analyse(password): #On regarde le résultat de force() et on affiche le scor
         return "Strong"
         
 
+def generer_mdp():
+    caracteres = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-/"
+    longueurmdp=randint(0,16)
+    mdp=""
+    for i in range (longueurmdp):
+        mdp+=caracteres[randint(0, len(caracteres)-1)]
 
-password=input("MDP: ")
-print(analyse(password))
+    return mdp
+
+Play=True
+while Play:
+    password = generer_mdp()
+    print(password)
+    print(analyse(password))
+    reponse = input("Refaire un mot de passe ? (oui/non) : ").lower()
+    if reponse != "oui":
+        Play=False
+
+
